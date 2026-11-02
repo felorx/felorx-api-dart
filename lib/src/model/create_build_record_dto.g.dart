@@ -21,6 +21,12 @@ CreateBuildRecordDto _$CreateBuildRecordDtoFromJson(
     ],
   );
   final val = CreateBuildRecordDto(
+    sourceVersion: $checkedConvert('sourceVersion', (v) => v as String?),
+    inputFingerprint: $checkedConvert('inputFingerprint', (v) => v as String?),
+    fingerprintSchema: $checkedConvert(
+      'fingerprintSchema',
+      (v) => v as String?,
+    ),
     appId: $checkedConvert('appId', (v) => v as String),
     version: $checkedConvert('version', (v) => v as String),
     branch: $checkedConvert('branch', (v) => v as String),
@@ -49,6 +55,9 @@ CreateBuildRecordDto _$CreateBuildRecordDtoFromJson(
 Map<String, dynamic> _$CreateBuildRecordDtoToJson(
   CreateBuildRecordDto instance,
 ) => <String, dynamic>{
+  'sourceVersion': ?instance.sourceVersion,
+  'inputFingerprint': ?instance.inputFingerprint,
+  'fingerprintSchema': ?instance.fingerprintSchema,
   'appId': instance.appId,
   'version': instance.version,
   'branch': instance.branch,

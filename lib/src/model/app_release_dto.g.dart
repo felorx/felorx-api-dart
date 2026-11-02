@@ -26,6 +26,7 @@ AppReleaseDto _$AppReleaseDtoFromJson(Map<String, dynamic> json) =>
           'deletionTime',
           (v) => v == null ? null : DateTime.parse(v as String),
         ),
+        buildRecordId: $checkedConvert('buildRecordId', (v) => v as String?),
         version: $checkedConvert('version', (v) => v as String?),
         versionName: $checkedConvert('versionName', (v) => v as String?),
         versionCode: $checkedConvert(
@@ -72,6 +73,7 @@ Map<String, dynamic> _$AppReleaseDtoToJson(AppReleaseDto instance) =>
       'isDeleted': ?instance.isDeleted,
       'deleterId': ?instance.deleterId,
       'deletionTime': ?instance.deletionTime?.toIso8601String(),
+      'buildRecordId': ?instance.buildRecordId,
       'version': ?instance.version,
       'versionName': ?instance.versionName,
       'versionCode': ?instance.versionCode,

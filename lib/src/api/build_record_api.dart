@@ -12,6 +12,7 @@ import 'package:felorx_api_client/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:felorx_api_client/src/model/app_platform.dart';
+import 'package:felorx_api_client/src/model/artifact_type.dart';
 import 'package:felorx_api_client/src/model/build_record_dto.dart';
 import 'package:felorx_api_client/src/model/build_record_dto_paged_result_dto.dart';
 import 'package:felorx_api_client/src/model/build_status.dart';
@@ -20,7 +21,6 @@ import 'package:felorx_api_client/src/model/remote_service_error_response.dart';
 import 'package:felorx_api_client/src/model/update_build_record_dto.dart';
 
 class BuildRecordApi {
-
   final Dio _dio;
 
   const BuildRecordApi(this._dio);
@@ -51,13 +51,8 @@ class BuildRecordApi {
     final _path = r'/api/app/build-record';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[],
-        ...?extra,
-      },
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,
     );
@@ -65,13 +60,10 @@ class BuildRecordApi {
     dynamic _bodyData;
 
     try {
-_bodyData=jsonEncode(createBuildRecordDto);
-    } catch(error, stackTrace) {
+      _bodyData = jsonEncode(createBuildRecordDto);
+    } catch (error, stackTrace) {
       throw DioException(
-         requestOptions: _options.compose(
-          _dio.options,
-          _path,
-        ),
+        requestOptions: _options.compose(_dio.options, _path),
         type: DioExceptionType.unknown,
         error: error,
         stackTrace: stackTrace,
@@ -90,9 +82,14 @@ _bodyData=jsonEncode(createBuildRecordDto);
     BuildRecordDto? _responseData;
 
     try {
-final rawData = _response.data;
-_responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecordDto>(rawData, 'BuildRecordDto', growable: true);
-
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<BuildRecordDto, BuildRecordDto>(
+              rawData,
+              'BuildRecordDto',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -138,16 +135,16 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/app/build-record/{id}'.replaceAll('{' r'id' '}', id.toString());
+    final _path = r'/api/app/build-record/{id}'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      id.toString(),
+    );
     final _options = Options(
       method: r'DELETE',
-      headers: <String, dynamic>{
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[],
-        ...?extra,
-      },
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
 
@@ -185,16 +182,16 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/app/build-record/{id}'.replaceAll('{' r'id' '}', id.toString());
+    final _path = r'/api/app/build-record/{id}'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      id.toString(),
+    );
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[],
-        ...?extra,
-      },
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
 
@@ -209,9 +206,14 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     BuildRecordDto? _responseData;
 
     try {
-final rawData = _response.data;
-_responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecordDto>(rawData, 'BuildRecordDto', growable: true);
-
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<BuildRecordDto, BuildRecordDto>(
+              rawData,
+              'BuildRecordDto',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -241,6 +243,9 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
   /// * [appId] - 应用ID
   /// * [status] - 构建状态
   /// * [platform] - 目标平台
+  /// * [artifactType]
+  /// * [commitHash] - 精确提交哈希。
+  /// * [requireArtifact] - 仅返回具有制品地址的记录。
   /// * [architecture] - 目标架构。
   /// * [environment] - 环境
   /// * [version] - 版本号
@@ -261,6 +266,9 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     String? appId,
     BuildStatus? status,
     AppPlatform? platform,
+    ArtifactType? artifactType,
+    String? commitHash,
+    bool? requireArtifact,
     String? architecture,
     String? environment,
     String? version,
@@ -278,13 +286,8 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     final _path = r'/api/app/build-record';
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[],
-        ...?extra,
-      },
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
 
@@ -292,6 +295,9 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
       if (appId != null) r'AppId': appId,
       if (status != null) r'Status': status,
       if (platform != null) r'Platform': platform,
+      if (artifactType != null) r'ArtifactType': artifactType,
+      if (commitHash != null) r'CommitHash': commitHash,
+      if (requireArtifact != null) r'RequireArtifact': requireArtifact,
       if (architecture != null) r'Architecture': architecture,
       if (environment != null) r'Environment': environment,
       if (version != null) r'Version': version,
@@ -313,9 +319,13 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     BuildRecordDtoPagedResultDto? _responseData;
 
     try {
-final rawData = _response.data;
-_responseData = rawData == null ? null : deserialize<BuildRecordDtoPagedResultDto, BuildRecordDtoPagedResultDto>(rawData, 'BuildRecordDtoPagedResultDto', growable: true);
-
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              BuildRecordDtoPagedResultDto,
+              BuildRecordDtoPagedResultDto
+            >(rawData, 'BuildRecordDtoPagedResultDto', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -361,16 +371,17 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDtoPagedResultDt
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/app/build-record/by-ci-build-id/{ciBuildId}'.replaceAll('{' r'ciBuildId' '}', ciBuildId.toString());
+    final _path = r'/api/app/build-record/by-ci-build-id/{ciBuildId}'
+        .replaceAll(
+          '{'
+          r'ciBuildId'
+          '}',
+          ciBuildId.toString(),
+        );
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[],
-        ...?extra,
-      },
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
 
@@ -385,9 +396,14 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDtoPagedResultDt
     BuildRecordDto? _responseData;
 
     try {
-final rawData = _response.data;
-_responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecordDto>(rawData, 'BuildRecordDto', growable: true);
-
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<BuildRecordDto, BuildRecordDto>(
+              rawData,
+              'BuildRecordDto',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -418,6 +434,12 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
   /// * [platform]
   /// * [environment]
   /// * [architecture]
+  /// * [artifactType]
+  /// * [status]
+  /// * [version]
+  /// * [branch]
+  /// * [commitHash]
+  /// * [requireArtifact]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -432,6 +454,12 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     AppPlatform? platform,
     String? environment,
     String? architecture,
+    ArtifactType? artifactType,
+    BuildStatus? status,
+    String? version,
+    String? branch,
+    String? commitHash,
+    bool? requireArtifact = false,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -439,16 +467,16 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/app/build-record/latest/{appId}'.replaceAll('{' r'appId' '}', appId.toString());
+    final _path = r'/api/app/build-record/latest/{appId}'.replaceAll(
+      '{'
+      r'appId'
+      '}',
+      appId.toString(),
+    );
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[],
-        ...?extra,
-      },
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
 
@@ -456,6 +484,12 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
       if (platform != null) r'platform': platform,
       if (environment != null) r'environment': environment,
       if (architecture != null) r'architecture': architecture,
+      if (artifactType != null) r'artifactType': artifactType,
+      if (status != null) r'status': status,
+      if (version != null) r'version': version,
+      if (branch != null) r'branch': branch,
+      if (commitHash != null) r'commitHash': commitHash,
+      if (requireArtifact != null) r'requireArtifact': requireArtifact,
     };
 
     final _response = await _dio.request<Object>(
@@ -470,9 +504,14 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     BuildRecordDto? _responseData;
 
     try {
-final rawData = _response.data;
-_responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecordDto>(rawData, 'BuildRecordDto', growable: true);
-
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<BuildRecordDto, BuildRecordDto>(
+              rawData,
+              'BuildRecordDto',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -518,16 +557,16 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/app/build-record/{id}/mark-as-building'.replaceAll('{' r'id' '}', id.toString());
+    final _path = r'/api/app/build-record/{id}/mark-as-building'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      id.toString(),
+    );
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[],
-        ...?extra,
-      },
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
 
@@ -542,9 +581,14 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     BuildRecordDto? _responseData;
 
     try {
-final rawData = _response.data;
-_responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecordDto>(rawData, 'BuildRecordDto', growable: true);
-
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<BuildRecordDto, BuildRecordDto>(
+              rawData,
+              'BuildRecordDto',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -581,7 +625,8 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
   ///
   /// Returns a [Future] containing a [Response] with a [BuildRecordDto] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<BuildRecordDto>> markAsCanceledPostApiAppBuildRecordIdMarkAsCanceled({
+  Future<Response<BuildRecordDto>>
+  markAsCanceledPostApiAppBuildRecordIdMarkAsCanceled({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -590,16 +635,16 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/app/build-record/{id}/mark-as-canceled'.replaceAll('{' r'id' '}', id.toString());
+    final _path = r'/api/app/build-record/{id}/mark-as-canceled'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      id.toString(),
+    );
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[],
-        ...?extra,
-      },
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
 
@@ -614,9 +659,14 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     BuildRecordDto? _responseData;
 
     try {
-final rawData = _response.data;
-_responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecordDto>(rawData, 'BuildRecordDto', growable: true);
-
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<BuildRecordDto, BuildRecordDto>(
+              rawData,
+              'BuildRecordDto',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -654,7 +704,8 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
   ///
   /// Returns a [Future] containing a [Response] with a [BuildRecordDto] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<BuildRecordDto>> markAsFailedPostApiAppBuildRecordIdMarkAsFailed({
+  Future<Response<BuildRecordDto>>
+  markAsFailedPostApiAppBuildRecordIdMarkAsFailed({
     required String id,
     String? errorMessage,
     CancelToken? cancelToken,
@@ -664,16 +715,16 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/app/build-record/{id}/mark-as-failed'.replaceAll('{' r'id' '}', id.toString());
+    final _path = r'/api/app/build-record/{id}/mark-as-failed'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      id.toString(),
+    );
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[],
-        ...?extra,
-      },
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
 
@@ -693,9 +744,14 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     BuildRecordDto? _responseData;
 
     try {
-final rawData = _response.data;
-_responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecordDto>(rawData, 'BuildRecordDto', growable: true);
-
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<BuildRecordDto, BuildRecordDto>(
+              rawData,
+              'BuildRecordDto',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -734,7 +790,8 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
   ///
   /// Returns a [Future] containing a [Response] with a [BuildRecordDto] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<BuildRecordDto>> markAsSucceededPostApiAppBuildRecordIdMarkAsSucceeded({
+  Future<Response<BuildRecordDto>>
+  markAsSucceededPostApiAppBuildRecordIdMarkAsSucceeded({
     required String id,
     String? artifactUrl,
     int? artifactSize,
@@ -745,16 +802,16 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/app/build-record/{id}/mark-as-succeeded'.replaceAll('{' r'id' '}', id.toString());
+    final _path = r'/api/app/build-record/{id}/mark-as-succeeded'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      id.toString(),
+    );
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[],
-        ...?extra,
-      },
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
 
@@ -775,9 +832,14 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     BuildRecordDto? _responseData;
 
     try {
-final rawData = _response.data;
-_responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecordDto>(rawData, 'BuildRecordDto', growable: true);
-
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<BuildRecordDto, BuildRecordDto>(
+              rawData,
+              'BuildRecordDto',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -825,16 +887,16 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/app/build-record/{id}'.replaceAll('{' r'id' '}', id.toString());
+    final _path = r'/api/app/build-record/{id}'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      id.toString(),
+    );
     final _options = Options(
       method: r'PUT',
-      headers: <String, dynamic>{
-        ...?headers,
-      },
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[],
-        ...?extra,
-      },
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,
     );
@@ -842,13 +904,10 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
     dynamic _bodyData;
 
     try {
-_bodyData=jsonEncode(updateBuildRecordDto);
-    } catch(error, stackTrace) {
+      _bodyData = jsonEncode(updateBuildRecordDto);
+    } catch (error, stackTrace) {
       throw DioException(
-         requestOptions: _options.compose(
-          _dio.options,
-          _path,
-        ),
+        requestOptions: _options.compose(_dio.options, _path),
         type: DioExceptionType.unknown,
         error: error,
         stackTrace: stackTrace,
@@ -867,9 +926,14 @@ _bodyData=jsonEncode(updateBuildRecordDto);
     BuildRecordDto? _responseData;
 
     try {
-final rawData = _response.data;
-_responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecordDto>(rawData, 'BuildRecordDto', growable: true);
-
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<BuildRecordDto, BuildRecordDto>(
+              rawData,
+              'BuildRecordDto',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -891,5 +955,4 @@ _responseData = rawData == null ? null : deserialize<BuildRecordDto, BuildRecord
       extra: _response.extra,
     );
   }
-
 }
