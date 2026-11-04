@@ -1,3 +1,7 @@
+## 1.35.0
+
+ - **FEAT**(felorx_api_client): 补充构建指纹与发布关联字段.
+
 ## 1.34.1
 
  - **FIX**(felorx_api_client): 更新消息推送契约并补充序列化回归.
