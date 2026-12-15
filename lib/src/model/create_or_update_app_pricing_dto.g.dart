@@ -41,7 +41,8 @@ Map<String, dynamic> _$CreateOrUpdateAppPricingDtoToJson(
 
 const _$AppPriceNamingEnumMap = {
   AppPriceNaming.free: 'Free',
-  AppPriceNaming.premium: 'Premium',
   AppPriceNaming.pro: 'Pro',
-  AppPriceNaming.enterprise: 'Enterprise',
+  AppPriceNaming.max: 'Max',
+  AppPriceNaming.ultra: 'Ultra',
+  AppPriceNaming.business: 'Business',
 };
